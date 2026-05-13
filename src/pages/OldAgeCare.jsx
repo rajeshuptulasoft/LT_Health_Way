@@ -778,6 +778,78 @@ const extraCss = `
     transition:transform 0.25s;
   }
   .oac-adv-slide:hover { transform:translateX(6px); }
+
+  /* ===== IMAGE ANIMATIONS ===== */
+  .oac-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .oac-img-animate.delay-1 { animation-delay: 0.2s; }
+  .oac-img-animate.delay-2 { animation-delay: 0.4s; }
+  .oac-img-animate.delay-3 { animation-delay: 0.6s; }
+  .oac-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  img[class*="oac-img"],
+  img[data-oac-animated] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  img[class*="oac-img"]:hover,
+  img[data-oac-animated]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(5, 189, 236, 0.3));
+  }
+
+  /* Image container glow effects */
+  .oac-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .oac-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(5, 189, 236, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Step images special effects */
+  .oac-step-img {
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .oac-step-img::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(5, 189, 236, 0.1), rgba(22, 163, 146, 0.1));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+  }
+
+  .oac-step-img:hover::after {
+    opacity: 1;
+  }
 `;
 
 /* ═══════════════════════════════════════════
@@ -848,8 +920,9 @@ const HeroSection = () => (
             <div style={{ position:"absolute",inset:-16,borderRadius:"50%",border:"2px dashed rgba(0,181,200,0.3)",animation:"rotateSlow 22s linear infinite" }} />
             <div className="oac-img-circle" style={{ width:"100%",height:"100%",border:"4px solid rgba(0,181,200,0.5)" }}>
               <img
-                src="/assets/images/blog/blog-details-img-box-img-2.jpg"
+                src="/assets/images/Old Age Care/old age care.jpg"
                 alt="Elderly care"
+                className="oac-img-animate"
                 style={{ width:"100%",height:"100%",objectFit:"cover" }}
                 onError={(e)=>{ e.target.style.display="none"; }}
               />
@@ -889,8 +962,9 @@ const ServicesSection = () => (
           <div style={{ position:"relative",display:"flex",justifyContent:"center" }}>
             <div className="oac-img-square" style={{ width:"100%",maxWidth:460,aspectRatio:"4/3" }}>
               <img
-                src="https://images.unsplash.com/photo-1576765607924-3f7b8410a787?w=700&q=80"
+                src="/assets/images/Old Age Care/old age care.jpg"
                 alt="Compassionate daily living support"
+                className="oac-img-animate"
                 style={{ width:"100%",height:"100%",objectFit:"cover" }}
                 onError={(e)=>{ e.target.style.display="none"; }}
               />
@@ -1005,8 +1079,9 @@ const ComfortSection = () => (
           <div style={{ position:"relative",display:"flex",justifyContent:"center" }}>
             <div className="oac-img-blob" style={{ width:440,height:440 }}>
               <img
-                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=700&q=80"
+                src="/assets/images/Old Age Care/old age care1.jpg"
                 alt="At-home elderly care"
+                className="oac-img-animate"
                 style={{ width:"100%",height:"100%",objectFit:"cover" }}
                 onError={(e)=>{ e.target.style.display="none"; }}
               />
@@ -1044,16 +1119,16 @@ const ProcessSection = () => (
         <div style={{ position:"absolute",top:80,left:"12%",right:"12%",height:3,background:`linear-gradient(to right,${S.teal},${S.tealDark})`,opacity:0.2,borderRadius:2,zIndex:0 }} />
 
         {[
-          { icon:"fa-phone-volume",   title:"Initial Consultation",        desc:"A warm, friendly call to understand your needs and discuss a personalised care plan.", img:"https://images.unsplash.com/photo-1609743522653-52354461eb27?w=400&q=80", bg:"#e6f9fb" },
-          { icon:"fa-house-medical",  title:"In-Home Assessment",          desc:"Our team conducts a thorough assessment to evaluate your loved one's needs and living environment.", img:"https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400&q=80", bg:"#fff3e0" },
-          { icon:"fa-people-arrows",  title:"Custom Care Matching",        desc:"We carefully match you with the ideal care attendant based on skills, personality, and your family's needs.", img:"https://images.unsplash.com/photo-1576765974537-2a19f47fcb8b?w=400&q=80", bg:"#f3e5f5" },
-          { icon:"fa-heart-circle-check", title:"Consistent, Compassionate Care", desc:"Your chosen attendant begins providing scheduled, loving care and support with regular follow-ups.", img:"https://images.unsplash.com/photo-1491349174775-aaaefdd81942?w=400&q=80", bg:"#e8f5e9" },
+          { icon:"fa-phone-volume",   title:"Initial Consultation",        desc:"A warm, friendly call to understand your needs and discuss a personalised care plan.", img:"/assets/images/Old Age Care/old age care1.jpg", bg:"#e6f9fb" },
+          { icon:"fa-house-medical",  title:"In-Home Assessment",          desc:"Our team conducts a thorough assessment to evaluate your loved one's needs and living environment.", img:"/assets/images/Old Age Care/old age care2.jpg", bg:"#fff3e0" },
+          { icon:"fa-people-arrows",  title:"Custom Care Matching",        desc:"We carefully match you with the ideal care attendant based on skills, personality, and your family's needs.", img:"/assets/images/Old Age Care/old age care3.jpg", bg:"#f3e5f5" },
+          { icon:"fa-heart-circle-check", title:"Consistent, Compassionate Care", desc:"Your chosen attendant begins providing scheduled, loving care and support with regular follow-ups.", img:"/assets/images/Old Age Care/old age care4.jpeg", bg:"#e8f5e9" },
         ].map((s,i) => (
           <AnimatedSection key={i} delay={i*0.12}>
             <div className="oac-step-card" style={{ background:"#fff",borderRadius:18,overflow:"hidden",boxShadow:"0 6px 28px rgba(0,0,0,0.08)",position:"relative",zIndex:1 }}>
               <div style={{ width:"100%",height:140,overflow:"hidden",position:"relative" }}>
                 <img
-                  className="oac-step-img"
+                  className="oac-step-img oac-img-animate"
                   src={s.img}
                   alt={s.title}
                   style={{ width:"100%",height:"100%",objectFit:"cover" }}
@@ -1104,8 +1179,9 @@ const TestimonialsSection = () => {
             <div style={{ position:"relative",display:"flex",justifyContent:"center" }}>
               <div className="oac-img-circle" style={{ width:400,height:400,border:"4px solid rgba(0,181,200,0.5)" }}>
                 <img
-                  src="https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=600&q=80"
+                  src="/assets/images/Old Age Care/old age care2.jpg"
                   alt="Families we serve"
+                  className="oac-img-animate"
                   style={{ width:"100%",height:"100%",objectFit:"cover" }}
                   onError={(e)=>{ e.target.style.display="none"; }}
                 />
@@ -1211,8 +1287,9 @@ const WhyUsSection = () => (
           <div style={{ position:"relative",display:"flex",justifyContent:"center" }}>
             <div className="oac-img-square" style={{ width:"100%",maxWidth:440,aspectRatio:"3/4" }}>
               <img
-                src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=600&q=80"
+                src="/assets/images/Old Age Care/old age care3.jpg"
                 alt="Why choose us"
+                className="oac-img-animate"
                 style={{ width:"100%",height:"100%",objectFit:"cover" }}
                 onError={(e)=>{ e.target.style.display="none"; }}
               />

@@ -698,6 +698,57 @@ const globalCss = `
   .icu-fa-icon {
     font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands';
   }
+
+  /* ===== IMAGE ANIMATIONS ===== */
+  .icu-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .icu-img-animate.delay-1 { animation-delay: 0.2s; }
+  .icu-img-animate.delay-2 { animation-delay: 0.4s; }
+  .icu-img-animate.delay-3 { animation-delay: 0.6s; }
+  .icu-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  img[class*="icu-img"],
+  img[data-icu-animated] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  img[class*="icu-img"]:hover,
+  img[data-icu-animated]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(0, 181, 200, 0.3));
+  }
+
+  /* Image container glow effects */
+  .icu-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .icu-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 181, 200, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
 `;
 
 /* ── Scroll reveal hook ── */
@@ -759,7 +810,7 @@ const CircleFrame = ({ src, alt, size = 380, delay = 0 }) => {
       <div style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `3px solid ${S.teal}`, opacity: 0.18, animation: "pulseRing 3s ease-out infinite", zIndex: 0 }} />
       {/* image */}
       <div className="icu-img-circle" style={{ width: "100%", height: "100%", boxShadow: `0 24px 64px rgba(0,181,200,0.30), 0 6px 20px rgba(26,60,110,0.18)`, zIndex: 1, position: "relative", animation: "float 6s ease-in-out infinite" }}>
-        <img src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => e.target.style.display = "none"} />
+        <img src={src} alt={alt} className="icu-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => e.target.style.display = "none"} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,transparent 55%,rgba(0,151,170,0.18) 100%)" }} />
       </div>
       {/* corner accent dot */}
@@ -779,7 +830,7 @@ const SquareFrame = ({ src, alt, width = 420, height = 340, delay = 0, fromRight
       <div style={{ position: "absolute", top: -12, left: -12, width: 40, height: 40, borderRadius: 8, background: `linear-gradient(135deg,${S.teal},${S.tealDark})`, opacity: 0.7, zIndex: 0 }} />
       <div style={{ position: "absolute", bottom: -12, right: -12, width: 30, height: 30, borderRadius: 6, background: `linear-gradient(135deg,${S.blue},${S.blueMid})`, opacity: 0.5, zIndex: 0 }} />
       <div className="icu-img-square" style={{ width: "100%", height: "100%", boxShadow: `0 20px 56px rgba(0,181,200,0.24), 0 4px 16px rgba(26,60,110,0.16)`, zIndex: 1, position: "relative" }}>
-        <img src={src} alt={alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => e.target.style.display = "none"} />
+        <img src={src} alt={alt} className="icu-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={e => e.target.style.display = "none"} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,transparent 60%,rgba(0,151,170,0.12) 100%)" }} />
       </div>
     </div>
@@ -846,7 +897,7 @@ const HeroSection = () => (
         {/* Image — right */}
         <div style={{ animation: "fadeInRight 0.9s ease 0.2s both", position: "relative", display: "flex", justifyContent: "center" }}>
           <CircleFrame
-            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600&q=80"
+            src="/assets/images/Home ICU Setup/home icu.jpg"
             alt="Home ICU Setup"
             size={380}
             delay={200}
@@ -924,7 +975,7 @@ const ExpertCareSection = () => {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }}>
           {/* LEFT — Image (circle) */}
           <CircleFrame
-            src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&q=80"
+            src="/assets/images/Home ICU Setup/home icu1.jpg"
             alt="Expert ICU Care"
             size={360}
             delay={0}
@@ -1014,7 +1065,7 @@ const BenefitsSection = () => {
           {/* RIGHT — Image (square) */}
           <div ref={imgRef}>
             <SquareFrame
-              src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600&q=80"
+              src="/assets/images/Home ICU Setup/home icu2.jpeg"
               alt="Home ICU Benefits"
               width={440}
               height={360}
@@ -1040,7 +1091,7 @@ const ProcessSection = () => {
       num: 1,
       title: "Urgent Consultation",
       desc: "A quick and compassionate call to understand your needs and begin the process of setting up care.",
-      img: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=500&q=80",
+      img: "/assets/images/Home ICU Setup/Urgent Consultation.jpeg",
       alt: "Consultation call",
       imgLeft: false,
     },
@@ -1049,7 +1100,7 @@ const ProcessSection = () => {
       num: 2,
       title: "Medical Assessment",
       desc: "Our medical team conducts a swift evaluation to determine the specific ICU equipment and staff required.",
-      img: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=500&q=80",
+      img: "/assets/images/Home ICU Setup/Medical Assessment.jpeg",
       alt: "Medical assessment",
       imgLeft: true,
     },
@@ -1058,7 +1109,7 @@ const ProcessSection = () => {
       num: 3,
       title: "Rapid Setup",
       desc: "We promptly procure and set up all necessary equipment at your home, turning it into a fully functional ICU.",
-      img: "https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=500&q=80",
+      img: "/assets/images/Home ICU Setup/Rapid Setup.jpeg",
       alt: "ICU setup at home",
       imgLeft: false,
     },
@@ -1067,7 +1118,7 @@ const ProcessSection = () => {
       num: 4,
       title: "24/7 Monitoring & Care",
       desc: "Our dedicated medical team begins round-the-clock monitoring and care, ensuring a stable and safe environment.",
-      img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80",
+      img: "/assets/images/Home ICU Setup/247 Monitoring & Care.jpeg",
       alt: "24/7 monitoring",
       imgLeft: true,
     },
@@ -1124,6 +1175,7 @@ const ProcessStep = ({ step, idx }) => {
       <img
         src={step.img}
         alt={step.alt}
+        className="icu-img-animate"
         style={{ width: "100%", height: 280, objectFit: "cover", display: "block" }}
         onError={e => e.target.style.display = "none"}
       />

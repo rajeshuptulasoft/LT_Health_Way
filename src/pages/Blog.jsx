@@ -5,17 +5,90 @@ import { SiteFooter } from "../components/SiteFooter";
 import { NewsletterSection } from "../components/NewsletterSection";
 import { subpagesHomeAlignCss } from "../styles/subpagesHomeAlign";
 
+/* Same hero shell + blobs + CTA as Hospital.jsx; banner + image size from subpagesHomeAlign on .hp-hero / .hp-hero-img-wrap. */
+const blogHpHeroShell = `
+  .hp-hero {
+    padding: 0;
+    background: #fff;
+    overflow: hidden;
+  }
+  .hp-hero .hp-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+  .hp-hero-text { flex: 1 1 50%; }
+  .hp-hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.2;
+    color: #222;
+    margin: 0 0 20px;
+  }
+  .hp-hero-text h1 span { color: #00b4d8; }
+  .hp-hero-text p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 0 20px;
+  }
+  .hp-blob {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(0,180,216,0.12);
+    animation: blog-hp-pulse 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .hp-blob-1 { width: 90px; height: 90px; top: -20px; left: -30px; animation-delay: 0s; }
+  .hp-blob-2 { width: 55px; height: 55px; bottom: 20px; right: -15px; animation-delay: 1s; }
+  .hp-blob-3 { width: 35px; height: 35px; bottom: -10px; left: 40px; animation-delay: 2s; }
+  @keyframes blog-hp-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50%       { transform: scale(1.15); opacity: 1; }
+  }
+  .hp-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    background: linear-gradient(135deg,#00b4d8,#0077b6);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,119,182,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hp-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0,119,182,0.35);
+  }
+  @media (max-width: 900px) {
+    .hp-hero .hp-container { flex-direction: column; }
+  }
+`;
+
 /* ─── Inline styles (no external CSS file needed) ─── */
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
-  .blog-page * { box-sizing: border-box; margin: 0; padding: 0; }
-  .blog-page { font-family: 'Nunito Sans', sans-serif; color: #333; position: relative; z-index: 0; }
+  .lt-blog-page * { box-sizing: border-box; margin: 0; padding: 0; }
+  .lt-blog-page { font-family: 'Nunito Sans', sans-serif; color: #333; position: relative; z-index: 0; }
 
   /* ── Layout (same horizontal padding as Hospital .hp-container: 20px) ── */
   .blog-layout {
     max-width: 1140px; margin: 0 auto;
-    padding: 36px 20px 80px;
+    padding: 60px 20px 80px;
     display: grid; grid-template-columns: 1fr 320px; gap: 40px;
   }
   @media(max-width:900px){ .blog-layout{ grid-template-columns:1fr; } }
@@ -290,62 +363,38 @@ const styles = `
   }
 `;
 
-/* Blog article/sidebar only; hero uses same oip-hero markup as Doctor.jsx + subpagesHomeAlignCss. */
-const blogPageStyles = styles;
+/* Blog-specific CSS only; subpagesHomeAlignCss is injected separately (same as Doctor_joinUs.jsx). */
+const blogPageStyles = `${blogHpHeroShell}\n${styles}`;
 
-/* Doctor reference: mint banner meets the header (no tall empty band). subpagesHomeAlign uses padding-top:120px on
-   .oip-hero — remove that top padding on Blog only; keep bottom padding + grid/circle image rules from subpages. */
-const blogBannerFlushCss = `
-  .lt-home-type.blog-page > .oip-hero {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    padding-bottom: 120px !important;
-  }
-  @media (max-width: 991px) {
-    .lt-home-type.blog-page > .oip-hero {
-      padding-bottom: 80px !important;
-    }
-  }
-  .lt-home-type.blog-page > .oip-hero .oip-hero-inner {
-    padding-top: clamp(10px, 2vw, 28px);
-  }
-`;
-
+/* Same hero DOM + classes as Hospital.jsx (hp-hero, hp-container, hp-hero-img-wrap, blobs). */
 function BlogHeroSection() {
   return (
-    <section className="oip-hero" style={{ position: "relative", overflow: "hidden" }}>
-      <div className="container">
-        <div className="oip-hero-inner">
-          <div className="oip-hero-text">
-            <div className="oip-hero-kicker">Health Blog</div>
-            <h1>
-              Blog & <span>Wellness</span>,<br />
-              Stories for You
-            </h1>
-            <p style={{ maxWidth: 560, marginBottom: 30 }}>
-              Expert articles, tips, and updates from L.T Way to Healthcare—so you can make informed choices for you and your family.
-            </p>
-            <a
-              href="#blog-article"
-              className="thm-btn oip-cta-btn"
-              style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 28px", borderRadius: 10, fontWeight: 700, textDecoration: "none" }}
-            >
-              <i className="fas fa-book-open" aria-hidden />
-              Read more
-            </a>
-          </div>
-          <div className="oip-hero-media">
-            <div className="oip-hero-img">
-              <img
-                src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=700&q=80"
-                alt="Reading and writing health blog content"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                onError={(e) => {
-                  e.target.src = "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80";
-                }}
-              />
-            </div>
-          </div>
+    <section className="hp-hero">
+      <div className="hp-container">
+        <div className="hp-hero-text">
+          <h1>
+            Blog &amp; <span>Wellness</span>,<br />
+            Stories for you
+          </h1>
+          <p>
+            Expert articles, tips, and updates from L.T Way to Healthcare—so you can make informed choices for you and your family.
+          </p>
+          <a href="#blog-article" className="hp-cta-btn">
+            <i className="fas fa-book-open" aria-hidden />
+            Read article
+          </a>
+        </div>
+        <div className="hp-hero-img-wrap" style={{ position: "relative" }}>
+          <div className="hp-blob hp-blob-1" />
+          <div className="hp-blob hp-blob-2" />
+          <div className="hp-blob hp-blob-3" />
+          <img
+            src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=700&q=80"
+            alt="Reading and writing health blog content"
+            onError={e => {
+              e.target.src = "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80";
+            }}
+          />
         </div>
       </div>
     </section>
@@ -426,14 +475,12 @@ export const Blog = () => {
 
   return (
     <>
+      <CustomCursor />
       <style>{blogPageStyles}</style>
       <style>{subpagesHomeAlignCss}</style>
-      <style>{blogBannerFlushCss}</style>
-      <CustomCursor />
       <div className="page-wrapper">
         <SiteHeader />
-        <div className="doctor-page lt-home-type blog-page">
-
+        <div className="hh-page lt-home-type lt-blog-page">
         <BlogHeroSection />
 
         {/* Main Layout */}

@@ -680,6 +680,204 @@ const animationCss = `
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* ===== IMAGE ANIMATIONS ===== */
+  .hdv-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hdv-img-animate.delay-1 { animation-delay: 0.2s; }
+  .hdv-img-animate.delay-2 { animation-delay: 0.4s; }
+  .hdv-img-animate.delay-3 { animation-delay: 0.6s; }
+  .hdv-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  img[class*="hdv-img"],
+  img[data-hdv-animated] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  img[class*="hdv-img"]:hover,
+  img[data-hdv-animated]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(0, 181, 200, 0.3));
+  }
+
+  /* Image container glow effects */
+  .hdv-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hdv-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 181, 200, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* ===== ENHANCED ANIMATIONS ===== */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-60px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-80px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(80px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .hdv-img-fade {
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .hdv-img-fade.delay-1 { animation-delay: 0.2s; }
+  .hdv-img-fade.delay-2 { animation-delay: 0.4s; }
+  .hdv-img-fade.delay-3 { animation-delay: 0.6s; }
+
+  img.hdv-img-reveal {
+    animation: slideInRight 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .hdv-gallery {
+    display: grid;
+    gap: 16px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(0,181,200,0.1), rgba(0,181,200,0.05));
+    padding: 12px;
+  }
+
+  .hdv-gallery img {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.6s ease;
+  }
+
+  .hdv-gallery img:hover {
+    transform: scale(1.08);
+    filter: brightness(1.15) drop-shadow(0 20px 40px rgba(0, 181, 200, 0.3));
+  }
+
+  .hdv-process-img {
+    width: 100%;
+    height: 240px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 16px;
+    box-shadow: 0 8px 24px rgba(0,181,200,0.15);
+  }
+
+  .hdv-process-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.6s ease;
+  }
+
+  .hdv-process-img:hover img {
+    transform: scale(1.1) rotate(1deg);
+    filter: brightness(1.1);
+  }
+
+  .hdv-faq-img-section {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,181,200,0.18);
+    animation: slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .hdv-faq-img-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+
+  .hdv-faq-img-section:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.12);
+  }
+
+  .hdv-faq-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(26,60,110,0.2) 100%);
+    pointer-events: none;
+  }
+
+  .hdv-fade-in-stagger {
+    opacity: 0;
+    animation: slideUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .hdv-fade-in-stagger.delay-1 { animation-delay: 0.1s; }
+  .hdv-fade-in-stagger.delay-2 { animation-delay: 0.2s; }
+  .hdv-fade-in-stagger.delay-3 { animation-delay: 0.3s; }
+  .hdv-fade-in-stagger.delay-4 { animation-delay: 0.4s; }
+  .hdv-fade-in-stagger.delay-5 { animation-delay: 0.5s; }
 `;
 
 /* ── Scroll animation hook ── */
@@ -858,8 +1056,9 @@ const HeroSection = () => (
           <div style={{ position: "absolute", inset: -18, borderRadius: "50% 40% 50% 40%", border: `2px dashed rgba(0,181,200,0.25)`, animation: "rotateSlow 18s linear infinite", zIndex: 0 }} />
           <div className="oip-hero-img" style={{ position: "relative", zIndex: 1, borderRadius: "40% 30% 40% 30%", overflow: "hidden", boxShadow: "0 24px 72px rgba(0,181,200,0.28), 0 4px 16px rgba(26,60,110,0.14)", animation: "float 5s ease-in-out infinite" }}>
             <img
-              src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80"
+              src="/assets/images/Home Doctor Visit/home doctor visit.jpeg"
               alt="Doctor home visit"
+              className="hdv-img-animate"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
               onError={(e) => { e.target.style.display = "none"; }}
             />
@@ -1018,20 +1217,30 @@ const AdvantagesSection = () => {
       <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 400, height: 400, borderRadius: "50%", border: "1px dashed rgba(0,181,200,0.14)", pointerEvents: "none" }} />
 
       <div className="container" style={{ position: "relative" }}>
-        <div ref={titleRef} className="hdv-animate-in" style={{ textAlign: "center", marginBottom: 60 }}>
-          <div className="hdv-section-kicker">Why Choose Us</div>
-          <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: S.blue, marginBottom: 14, fontFamily: "'Playfair Display', serif" }}>
-            The Advantages of a Doctor's Home Visit
-          </h2>
-          <p style={{ color: S.gray, maxWidth: 520, margin: "0 auto", lineHeight: 1.85 }}>
-            Enjoy personalized medical care and professional consultations from the comfort and convenience of your home.
-          </p>
-        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, borderRadius: 24, overflow: "hidden", background: "linear-gradient(135deg, rgba(0,181,200,0.1), rgba(0,181,200,0.05))", padding: 12 }}>
+            <div className="hdv-img-fade delay-1" style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 24px rgba(0,181,200,0.15)" }}>
+              <img src="/assets/images/Home Doctor Visit/home doctor visit1.jpeg" alt="Doctor consultation at home" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s ease, filter 0.6s ease" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+            </div>
+            <div className="hdv-img-fade delay-2" style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 24px rgba(0,181,200,0.15)", transform: "translateY(24px)" }}>
+              <img src="/assets/images/Home Doctor Visit/home doctor visit2.jpeg" alt="Expert doctor visit services" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.6s ease, filter 0.6s ease" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+            </div>
+          </div>
+          <div ref={titleRef} className="hdv-animate-in" style={{ textAlign: "left" }}>
+            <div className="hdv-section-kicker">Why Choose Us</div>
+            <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: S.blue, marginBottom: 14, fontFamily: "'Playfair Display', serif" }}>
+              The Advantages of a Doctor's Home Visit
+            </h2>
+            <p style={{ color: S.gray, maxWidth: 520, lineHeight: 1.85, marginBottom: 32 }}>
+              Enjoy personalized medical care and professional consultations from the comfort and convenience of your home.
+            </p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 30 }}>
-          {advantages.map((a, i) => (
-            <AdvantageCard key={i} a={a} delay={i * 120} />
-          ))}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 24 }}>
+              {advantages.map((a, i) => (
+                <AdvantageCard key={i} a={a} delay={i * 120} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1041,15 +1250,15 @@ const AdvantagesSection = () => {
 const AdvantageCard = ({ a, delay }) => {
   const ref = useScrollReveal();
   return (
-    <div ref={ref} className="hdv-animate-in hdv-card-hover" style={{ background: a.gradient, borderRadius: 20, padding: "42px 30px", textAlign: "center", boxShadow: "0 6px 28px rgba(0,0,0,0.07)", border: "1px solid rgba(0,181,200,0.14)", transitionDelay: `${delay}ms` }}>
+    <div ref={ref} className="hdv-animate-in hdv-card-hover" style={{ background: a.gradient, borderRadius: 16, padding: "24px 20px", textAlign: "center", boxShadow: "0 6px 28px rgba(0,0,0,0.07)", border: "1px solid rgba(0,181,200,0.14)", transitionDelay: `${delay}ms` }}>
       <div style={{ position: "relative", display: "inline-block", marginBottom: 14 }}>
-        <div style={{ width: 70, height: 70, borderRadius: "50%", background: `linear-gradient(135deg, ${S.tealLight}, #b8ecf3)`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto", boxShadow: `0 8px 28px rgba(0,181,200,0.25)` }}>
+        <div style={{ width: 60, height: 60, borderRadius: "50%", background: `linear-gradient(135deg, ${S.tealLight}, #b8ecf3)`, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto", boxShadow: `0 8px 28px rgba(0,181,200,0.25)` }}>
           {a.icon}
         </div>
         <div style={{ position: "absolute", inset: -6, borderRadius: "50%", border: `2px solid ${a.accent}`, opacity: 0.2 }} />
       </div>
-      <h3 style={{ color: S.blue, fontWeight: 800, fontSize: 17, marginBottom: 12, fontFamily: "'Nunito', sans-serif" }}>{a.title}</h3>
-      <p style={{ color: S.gray, fontSize: 14, lineHeight: 1.75 }}>{a.desc}</p>
+      <h4 style={{ color: S.blue, fontWeight: 700, fontSize: 14, marginBottom: 10, fontFamily: "'Nunito', sans-serif" }}>{a.title}</h4>
+      <p style={{ color: S.gray, fontSize: 13, lineHeight: 1.6 }}>{a.desc}</p>
     </div>
   );
 };
@@ -1112,6 +1321,10 @@ const StepCard = ({ s, i }) => {
       </div>
       <h4 style={{ color: S.blue, fontWeight: 800, fontSize: 15, marginBottom: 10, fontFamily: "'Nunito', sans-serif" }}>{s.title}</h4>
       <p style={{ color: S.gray, fontSize: 13, lineHeight: 1.65 }}>{s.desc}</p>
+      {/* Process image */}
+      <div className="hdv-process-img hdv-img-fade" style={{ marginTop: 16 }}>
+        <img src={`/assets/images/Home Doctor Visit/home doctor visit${Math.min(i + 1, 3)}.jpeg`} alt={s.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+      </div>
     </div>
   );
 };
@@ -1204,6 +1417,7 @@ const TestimonialsSection = () => {
 const FAQSection = () => {
   const [openIdx, setOpenIdx] = useState(null);
   const titleRef = useScrollReveal();
+  const imgRef = useScrollReveal();
 
   const faqs = [
     { q: "What services does a home doctor visit include?", a: "Our home doctor visits include a thorough physical examination, diagnosis, prescription of medicines if required, chronic disease management, post-operative check-ups, wound dressing, ECG, blood pressure monitoring, and personalized health counselling." },
@@ -1216,19 +1430,44 @@ const FAQSection = () => {
     <section style={{ padding: "96px 0", background: `linear-gradient(160deg, #fff 0%, #f0fbfd 50%, #eaf3ff 100%)`, position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", bottom: 0, right: 0, width: 300, height: 300, borderRadius: "50%", background: `radial-gradient(circle, rgba(0,181,200,0.08), transparent 70%)`, pointerEvents: "none" }} />
       <div className="container">
-        <div ref={titleRef} className="hdv-animate-in" style={{ textAlign: "center", marginBottom: 56 }}>
-          <div className="hdv-section-kicker">FAQs</div>
-          <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: S.blue, marginBottom: 14, fontFamily: "'Playfair Display', serif" }}>
-            Your Questions, Answered
-          </h2>
-          <p style={{ color: S.gray, maxWidth: 480, margin: "0 auto", lineHeight: 1.85 }}>
-            We are here to provide clarity and reassurance. Here are answers to some of the most common questions about our services.
-          </p>
-        </div>
-        <div style={{ maxWidth: 740, margin: "0 auto" }}>
-          {faqs.map((f, i) => (
-            <FAQItem key={i} f={f} i={i} openIdx={openIdx} setOpenIdx={setOpenIdx} />
-          ))}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 70, alignItems: "start" }}>
+          {/* LEFT — FAQs */}
+          <div>
+            <div ref={titleRef} className="hdv-animate-in" style={{ marginBottom: 56 }}>
+              <div className="hdv-section-kicker">FAQs</div>
+              <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 700, color: S.blue, marginBottom: 14, fontFamily: "'Playfair Display', serif" }}>
+                Your Questions, Answered
+              </h2>
+              <p style={{ color: S.gray, maxWidth: 480, lineHeight: 1.85 }}>
+                We are here to provide clarity and reassurance. Here are answers to some of the most common questions about our services.
+              </p>
+            </div>
+            <div style={{ maxWidth: 540 }}>
+              {faqs.map((f, i) => (
+                <FAQItem key={i} f={f} i={i} openIdx={openIdx} setOpenIdx={setOpenIdx} />
+              ))}
+            </div>
+          </div>
+
+          {/* RIGHT — Image */}
+          <div ref={imgRef} className="hdv-animate-in" style={{ position: "relative", height: "100%", minHeight: 500 }}>
+            <div className="hdv-faq-img-section" style={{ width: "100%", height: "100%", position: "absolute", top: 0, right: 0 }}>
+              <img src="/assets/images/Home Doctor Visit/home doctor visit3.jpeg" alt="Doctor consultation FAQs" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <div className="hdv-faq-img-overlay" />
+            </div>
+            {/* Floating info card */}
+            <div style={{ position: "absolute", bottom: 30, left: -30, background: "#fff", borderRadius: 16, padding: "20px 24px", boxShadow: "0 12px 40px rgba(0,0,0,0.15)", zIndex: 10, maxWidth: 280, animation: "slideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+                <div style={{ width: 40, height: 40, borderRadius: "50%", background: `linear-gradient(135deg, ${S.teal}, ${S.tealDark})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 18c4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8 3.6 8 8 8zm3.5-9c0 .8-.7 1.5-1.5 1.5s-1.5-.7-1.5-1.5.7-1.5 1.5-1.5 1.5.7 1.5 1.5zm-7 0c0 .8-.7 1.5-1.5 1.5s-1.5-.7-1.5-1.5.7-1.5 1.5-1.5 1.5.7 1.5 1.5z" fill="#fff" /></svg>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 700, color: S.blue, fontSize: 13 }}>24/7 Support</div>
+                  <div style={{ color: S.gray, fontSize: 11 }}>Always here to help</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1239,7 +1478,7 @@ const FAQItem = ({ f, i, openIdx, setOpenIdx }) => {
   const ref = useScrollReveal();
   const isOpen = openIdx === i;
   return (
-    <div ref={ref} className="hdv-animate-in" style={{ borderBottom: "1px solid #e0eef4", transitionDelay: `${i * 80}ms` }}>
+    <div ref={ref} className="hdv-animate-in hdv-fade-in-stagger" style={{ borderBottom: "1px solid #e0eef4", transitionDelay: `${i * 80}ms` }} style={Object.assign({}, { borderBottom: "1px solid #e0eef4" }, { animationDelay: `${i * 80}ms` })}>
       <button onClick={() => setOpenIdx(isOpen ? null : i)}
         style={{ width: "100%", background: "none", border: "none", padding: "22px 0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", textAlign: "left" }}>
         <span style={{ fontWeight: 700, color: isOpen ? S.teal : S.blue, fontSize: 16, fontFamily: "'Nunito', sans-serif", transition: "color 0.2s" }}>{f.q}</span>

@@ -2213,6 +2213,78 @@ const HN_CSS = `
     animation: hn-rotateSlow 22s linear infinite;
   }
 
+  /* ===== IMAGE ANIMATIONS ===== */
+  .hn-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hn-img-animate.delay-1 { animation-delay: 0.2s; }
+  .hn-img-animate.delay-2 { animation-delay: 0.4s; }
+  .hn-img-animate.delay-3 { animation-delay: 0.6s; }
+  .hn-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  .hn-img-container img,
+  img[class*="hn-img"] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  .hn-img-container:hover img,
+  img[class*="hn-img"]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(5, 189, 236, 0.3));
+  }
+
+  /* Image glow effect */
+  .hn-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hn-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(5, 189, 236, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Step images special effects */
+  .hn-step-img {
+    overflow: hidden;
+    border-radius: 16px;
+    position: relative;
+  }
+
+  .hn-step-img::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(5, 189, 236, 0.1), rgba(22, 163, 146, 0.1));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+  }
+
+  .hn-step-img:hover::after {
+    opacity: 1;
+  }
+
   /* grid helpers */
   .hn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .hn-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
@@ -2292,9 +2364,10 @@ const HeroSection = () => (
             <div className="hn-pulse-ring" style={{ animationDelay: "1.2s" }} />
             <div className="hn-hero-circle" style={{ width: 400, height: 400 }}>
               <img
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80"
+                src="/assets/images/Home Nursing/home nursing.avif"
                 alt="Home Nursing Care"
-                onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"; }}
+                className="hn-img-animate"
+                onError={(e) => { e.target.src = "/assets/images/Home Nursing/home nursing3.jpg"; }}
               />
             </div>
             {/* badges */}
@@ -2353,9 +2426,10 @@ const WhySection = () => {
             <div className="hn-deco-square" style={{ width: 90, height: 90, bottom: 10, left: 10, transform: "rotate(18deg)", borderRadius: 18 }} />
             <div className="hn-img-circle">
               <img
-                src="https://images.unsplash.com/photo-1631217872822-8b8d1b434e6d?w=600&q=80"
+                src="/assets/images/Home Nursing/home nursing3.jpg"
                 alt="Nursing care at home"
-                onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"; }}
+                className="hn-img-animate"
+                onError={(e) => { e.target.src = "/assets/images/Home Nursing/home nursing4.jpg"; }}
               />
             </div>
             {/* floating badge */}
@@ -2473,10 +2547,10 @@ const StatsBanner = () => {
 ═══════════════════════════════════════════ */
 const ProcessSection = () => {
   const steps = [
-    { img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=200&q=80", icon: "fa-phone-volume", grad: "linear-gradient(135deg,#e6f9fb,#c8f4f9)", title: "Initial Consultation", desc: "A friendly call to understand your needs and discuss how our services can help." },
-    { img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80", icon: "fa-house-medical-circle-check", grad: "linear-gradient(135deg,#e8f4ff,#c8dff9)", title: "In-Home Assessment", desc: "A nurse visits to conduct a detailed evaluation of the patient's condition and environment." },
-    { img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&q=80", icon: "fa-notes-medical", grad: "linear-gradient(135deg,#f0ffe8,#cef4c4)", title: "Personalized Care Plan", desc: "We collaborate with you and your family to design a custom care plan with clear goals." },
-    { img: "https://images.unsplash.com/photo-1631217872822-8b8d1b434e6d?w=200&q=80", icon: "fa-heart-circle-check", grad: "linear-gradient(135deg,#fff8e6,#f9e9c8)", title: "Consistent, Quality Care", desc: "Our professional nurses begin providing care, with regular follow-ups to ensure continuous improvement." },
+    { img: "/assets/images/Home Nursing/home nursing1.avif", icon: "fa-phone-volume", grad: "linear-gradient(135deg,#e6f9fb,#c8f4f9)", title: "Initial Consultation", desc: "A friendly call to understand your needs and discuss how our services can help." },
+    { img: "/assets/images/Home Nursing/home nursing2.avif", icon: "fa-house-medical-circle-check", grad: "linear-gradient(135deg,#e8f4ff,#c8dff9)", title: "In-Home Assessment", desc: "A nurse visits to conduct a detailed evaluation of the patient's condition and environment." },
+    { img: "/assets/images/Home Nursing/home nursing4.jpg", icon: "fa-notes-medical", grad: "linear-gradient(135deg,#f0ffe8,#cef4c4)", title: "Personalized Care Plan", desc: "We collaborate with you and your family to design a custom care plan with clear goals." },
+    { img: "/assets/images/Home Nursing/home nursing5.jpg", icon: "fa-heart-circle-check", grad: "linear-gradient(135deg,#fff8e6,#f9e9c8)", title: "Consistent, Quality Care", desc: "Our professional nurses begin providing care, with regular follow-ups to ensure continuous improvement." },
   ];
 
   return (
@@ -2495,7 +2569,7 @@ const ProcessSection = () => {
                 <div key={i} className="hn-step-card" style={{ zIndex: 1 }}>
                   <div className="hn-step-num">{i + 1}</div>
                   <div className="hn-step-img">
-                    <img src={s.img} alt={s.title} onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=200&q=80"; }} />
+                    <img src={s.img} alt={s.title} className="hn-img-animate" onError={(e) => { e.target.src = "/assets/images/Home Nursing/home nursing6.jpg"; }} />
                   </div>
                   <div className="hn-step-icon" style={{ background: s.grad }}>
                     <i className={`fas ${s.icon}`} />
@@ -2513,10 +2587,11 @@ const ProcessSection = () => {
             <div className="hn-deco-circle" style={{ width: 200, height: 200, bottom: -20, right: 20 }} />
             <div className="hn-img-square" style={{ borderRadius: "40% 60% 60% 40% / 50% 50% 60% 40%" }}>
               <img
-                src="https://images.unsplash.com/photo-1576602976047-174e57a47881?w=600&q=80"
+                src="/assets/images/Home Nursing/home nursing6.jpg"
                 alt="Nursing process"
+                className="hn-img-animate"
                 style={{ borderRadius: "40% 60% 60% 40% / 50% 50% 60% 40%" }}
-                onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"; }}
+                onError={(e) => { e.target.src = "/assets/images/Home Nursing/home nursing2.avif"; }}
               />
             </div>
             {/* badge */}
@@ -2547,9 +2622,10 @@ const ElderlySection = () => (
           <div className="hn-deco-square" style={{ width: 80, height: 80, bottom: 20, left: 20, transform: "rotate(-16deg)", borderRadius: 16 }} />
           <div className="hn-img-circle" style={{ borderColor: "rgba(22,163,146,0.3)" }}>
             <img
-              src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80"
+              src="/assets/images/Home Nursing/home nursing7.jpg"
               alt="Elderly home nursing care"
-              onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80"; }}
+              className="hn-img-animate"
+              onError={(e) => { e.target.src = "/assets/images/Home Nursing/home nursing1.avif"; }}
             />
           </div>
           <div style={{ position: "absolute", top: 30, right: -5, background: "#fff", borderRadius: 12, padding: "12px 18px", boxShadow: "0 8px 28px rgba(0,0,0,0.12)", display: "flex", alignItems: "center", gap: 10, animation: "hn-badgePop 0.6s 0.5s both" }}>

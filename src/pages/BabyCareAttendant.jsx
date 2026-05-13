@@ -1702,6 +1702,57 @@ const globalCss = `
     .bc-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .bc-reveal.bc-inview { opacity: 1 !important; transform: none !important; }
   }
+
+  /* ===== IMAGE ANIMATIONS ===== */
+  .bc-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .bc-img-animate.delay-1 { animation-delay: 0.2s; }
+  .bc-img-animate.delay-2 { animation-delay: 0.4s; }
+  .bc-img-animate.delay-3 { animation-delay: 0.6s; }
+  .bc-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  img[class*="bc-img"],
+  img[data-bc-animated] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  img[class*="bc-img"]:hover,
+  img[data-bc-animated]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(93, 196, 232, 0.3));
+  }
+
+  /* Image container glow effects */
+  .bc-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bc-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(93, 196, 232, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
 `;
 
 /* Icon Circle */
@@ -1765,8 +1816,9 @@ const HeroSection = () => (
       </div>
       <div className="cr-hero-img">
         <img
-          src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=700&q=80"
+          src="/assets/images/Baby Care Attendant/baby-care-attendant.jpg"
           alt="Baby care attendant supporting a newborn at home"
+          className="bc-img-animate"
           loading="eager"
           decoding="async"
           onError={imgBcOnError}
@@ -1839,12 +1891,21 @@ const PartnerSection = () => {
         {/* Photo strip */}
         <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:18, marginBottom:48 }}>
           {[
-            { src:"https://images.unsplash.com/photo-1592848800342-a6dcf4942538?w=600&q=80", alt:"Newborn care" },
-            { src:"https://images.unsplash.com/photo-1578496480995-163a13d17f57?w=600&q=80", alt:"Parent holding baby" },
-            { src:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&q=80", alt:"Baby smiling" },
+          {
+            src:"/assets/images/Baby Care Attendant/baby-care-attendant1.jpg",
+            alt:"Newborn care"
+          },
+          {
+            src:"/assets/images/Baby Care Attendant/baby-care-attendant2.jpg",
+            alt:"Parent holding baby"
+          },
+          {
+            src:"/assets/images/Baby Care Attendant/baby-care-attendant3.jpg",
+            alt:"Baby smiling"
+          },
           ].map((ph,i) => (
             <div key={i} style={{ borderRadius:16, overflow:"hidden", aspectRatio:"5/3", boxShadow:"0 10px 32px rgba(142,218,242,0.22)", border:`2px solid rgba(255,255,255,0.9)` }}>
-              <img src={ph.src} alt={ph.alt} style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} loading="lazy" onError={imgBcOnError} />
+              <img src={ph.src} alt={ph.alt} className="bc-img-animate" style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} loading="lazy" onError={imgBcOnError} />
             </div>
           ))}
         </div>
@@ -1866,8 +1927,9 @@ const PartnerSection = () => {
           <div style={{ position:"relative", animation:"bcSlideL 0.8s ease both" }}>
             <div style={{ borderRadius:20, overflow:"hidden", boxShadow:"0 16px 50px rgba(142,218,242,0.25)", aspectRatio:"4/3" }}>
               <img
-                src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=700&q=80"
+                src="/assets/images/Baby Care Attendant/baby-care-attendant4.jpg"
                 alt="Gentle newborn care"
+                className="bc-img-animate"
                 style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}
                 loading="lazy" decoding="async" onError={imgBcOnError}
               />
@@ -2018,8 +2080,9 @@ const WhyUsSection = () => {
           <div style={{ position:"relative", animation:"bcSlideR 0.8s ease both" }}>
             <div style={{ borderRadius:22, overflow:"hidden", boxShadow:"0 20px 60px rgba(142,218,242,0.25)", aspectRatio:"4/3" }}>
               <img
-                src="https://images.unsplash.com/photo-1492725764893-90b3794312ac?w=700&q=80"
+                src="/assets/images/Baby Care Attendant/baby-care-attendant5.jpg"
                 alt="Parent and newborn with professional baby care support"
+                className="bc-img-animate"
                 style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}
                 loading="lazy" decoding="async" onError={imgBcOnError}
               />

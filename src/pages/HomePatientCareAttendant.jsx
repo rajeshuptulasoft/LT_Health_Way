@@ -750,6 +750,57 @@ const animStyles = `
     .hpca-3col { grid-template-columns: 1fr !important; }
     .hpca-4col { grid-template-columns: 1fr !important; }
   }
+
+  /* ===== IMAGE ANIMATIONS ===== */
+  .hpca-img-animate {
+    animation: imageReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hpca-img-animate.delay-1 { animation-delay: 0.2s; }
+  .hpca-img-animate.delay-2 { animation-delay: 0.4s; }
+  .hpca-img-animate.delay-3 { animation-delay: 0.6s; }
+  .hpca-img-animate.delay-4 { animation-delay: 0.8s; }
+
+  @keyframes imageReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.85) translateY(40px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Image hover effects */
+  img[class*="hpca-img"],
+  img[data-hpca-animated] {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.6s ease,
+                box-shadow 0.6s ease;
+  }
+
+  img[class*="hpca-img"]:hover,
+  img[data-hpca-animated]:hover {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1) drop-shadow(0 20px 40px rgba(0, 181, 200, 0.3));
+  }
+
+  /* Image container glow effects */
+  .hpca-img-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hpca-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 181, 200, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 2;
+  }
 `;
 
 /* ══════════════════════════════════════════════
@@ -814,8 +865,9 @@ const HeroSection = () => {
             {/* Main circle image */}
             <div className="hpca-img-circle hpca-pulse" style={{ width: 320, height: 320, border: `6px solid ${S.teal}`, zIndex: 2, position: "relative" }}>
               <img
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80"
+                src="/assets/images/home patient care attendant/home patient care attendant6.jpeg"
                 alt="Home patient care"
+                className="hpca-img-animate"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 onError={(e) => { e.target.style.background = S.tealLight; e.target.style.display = "none"; }}
               />
@@ -872,8 +924,9 @@ const ServicesSection = () => {
             <div style={{ position: "absolute", top: -20, left: -20, width: 220, height: 220, borderRadius: "50%", background: "linear-gradient(135deg, rgba(0,181,200,0.1), rgba(0,181,200,0.05))", zIndex: 0 }} />
             <div className="hpca-img-square" style={{ width: "100%", aspectRatio: "4/3.2", zIndex: 2, position: "relative", boxShadow: "0 24px 64px rgba(0,181,200,0.18)" }}>
               <img
-                src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=700&q=80"
+                src="/assets/images/home patient care attendant/home patient care attendant2.jpeg"
                 alt="Daily patient care at home"
+                className="hpca-img-animate"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 onError={(e) => { e.target.style.background = S.tealLight; }}
               />
@@ -881,7 +934,7 @@ const ServicesSection = () => {
             </div>
             {/* Small circle overlay image */}
             <div className="hpca-img-circle" style={{ position: "absolute", bottom: -24, right: -24, width: 120, height: 120, border: `4px solid #fff`, boxShadow: "0 8px 28px rgba(0,0,0,0.15)", zIndex: 3 }}>
-              <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80" alt="Care detail" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant1.jpeg" alt="Care detail" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
             </div>
             {/* Stat badge */}
             <div style={{ position: "absolute", top: 20, right: -16, background: "#fff", borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(0,0,0,0.1)", zIndex: 3, textAlign: "center" }}>
@@ -983,11 +1036,11 @@ const AdvantagesSection = () => {
             <div style={{ position: "absolute", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, rgba(0,181,200,0.1) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
             {/* Square image behind */}
             <div className="hpca-img-square" style={{ position: "absolute", bottom: 0, right: 0, width: 200, height: 200, boxShadow: "0 16px 40px rgba(0,181,200,0.2)", zIndex: 1 }}>
-              <img src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=300&q=80" alt="Care environment" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant2.jpeg" alt="Care environment" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
             </div>
             {/* Main circle image */}
             <div className="hpca-img-circle" style={{ width: 300, height: 300, border: `6px solid #fff`, boxShadow: "0 24px 56px rgba(0,181,200,0.22)", zIndex: 2, position: "relative" }}>
-              <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=500&q=80" alt="Patient comfort at home" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant3.jpeg" alt="Patient comfort at home" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
             </div>
             {/* Floating stat */}
             <div style={{ position: "absolute", top: 20, left: 0, background: S.blue, borderRadius: 14, padding: "14px 18px", boxShadow: "0 8px 32px rgba(26,60,110,0.25)", zIndex: 3, textAlign: "center" }}>
@@ -1044,12 +1097,12 @@ const PostOpSection = () => {
           <div className={`slide-right ${inView ? "visible" : ""}`} style={{ position: "relative" }}>
             <div style={{ position: "absolute", bottom: -20, right: -20, width: 180, height: 180, borderRadius: "50%", background: "linear-gradient(135deg, rgba(0,181,200,0.1), transparent)", zIndex: 0 }} />
             <div className="hpca-img-square" style={{ width: "100%", aspectRatio: "4/3.2", zIndex: 2, position: "relative", boxShadow: "0 24px 64px rgba(0,181,200,0.15)" }}>
-              <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?w=700&q=80" alt="Post-operative care" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant4.jpeg" alt="Post-operative care" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(26,60,110,0.3) 0%, transparent 55%)" }} />
             </div>
             {/* Accent circle image */}
             <div className="hpca-img-circle" style={{ position: "absolute", bottom: -28, left: -28, width: 110, height: 110, border: `4px solid #fff`, boxShadow: "0 8px 28px rgba(0,0,0,0.15)", zIndex: 3 }}>
-              <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=200&q=80" alt="Care attendant" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant5.jpeg" alt="Care attendant" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
             </div>
           </div>
         </div>
@@ -1069,28 +1122,28 @@ const ProcessSection = () => {
       icon: "fas fa-phone-volume",
       title: "Initial Consultation",
       desc: "A friendly call to understand the patient's needs and discuss how we can help.",
-      img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&q=80",
+      img: "/assets/images/home patient care attendant/home patient care attendant6.jpeg",
       color: "#00b5c8",
     },
     {
       icon: "fas fa-house-chimney-medical",
       title: "In-Home Assessment",
       desc: "Our team visits for a detailed assessment of the patient's condition and living environment.",
-      img: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80",
+      img: "/assets/images/home patient care attendant/home patient care attendant7.jpeg",
       color: "#0097aa",
     },
     {
       icon: "fas fa-file-medical",
       title: "Personalized Care Plan",
       desc: "We create a customized care plan that fits the patient's specific needs, routines, and preferences.",
-      img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80",
+      img: "/assets/images/home patient care attendant/home patient care attendant4.jpeg",
       color: "#1a3c6e",
     },
     {
       icon: "fas fa-heart-circle-check",
       title: "Consistent, Compassionate Care",
       desc: "A dedicated attendant begins providing professional and supportive care with regular check-ins.",
-      img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80",
+      img: "/assets/images/home patient care attendant/home patient care attendant3.jpeg",
       color: "#00b5c8",
     },
   ];
@@ -1323,7 +1376,7 @@ const FAQSection = () => {
           <div className={`slide-right ${inView ? "visible" : ""}`} style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>
             <div style={{ position: "absolute", width: 340, height: 340, borderRadius: "50%", background: "linear-gradient(135deg, rgba(0,181,200,0.08), rgba(26,60,110,0.05))", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} className="hpca-float" />
             <div className="hpca-img-circle" style={{ width: 280, height: 280, border: `6px solid ${S.tealLight}`, boxShadow: "0 24px 60px rgba(0,181,200,0.18)", position: "relative", zIndex: 2 }}>
-              <img src="https://images.unsplash.com/photo-1576765608622-067973a79f53?w=500&q=80" alt="Care team support" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
+              <img src="/assets/images/home patient care attendant/home patient care attendant.jpeg" alt="Care team support" className="hpca-img-animate" style={{ width: "100%", height: "100%", objectFit: "cover" }} onError={(e) => { e.target.style.background = S.tealLight; }} />
             </div>
             {/* Contact CTA card */}
             <div style={{ position: "absolute", bottom: -10, right: 20, background: "linear-gradient(135deg, #00b5c8, #0097aa)", borderRadius: 16, padding: "18px 22px", boxShadow: "0 12px 36px rgba(0,181,200,0.35)", zIndex: 3 }}>

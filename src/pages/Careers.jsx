@@ -2132,6 +2132,88 @@ const MARQUEE_ITEMS = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
+   WRAPPER COMPONENTS (to call hooks properly)
+───────────────────────────────────────────────────────────── */
+const MissionCard = ({ card: c, delay }) => {
+  const r = useReveal(delay);
+  return (
+    <div ref={r} className="cr-mcard cr-reveal">
+      <div className="cr-mcard-icon">{c.icon}</div>
+      <h3>{c.title}</h3>
+      <p>{c.desc}</p>
+    </div>
+  );
+};
+
+const PerkCard = ({ perk: p, delay }) => {
+  const r = useReveal(delay);
+  return (
+    <div ref={r} className="cr-perk cr-reveal">
+      <div className="cr-perk-icon" style={{ background: p.bg }}>
+        {perkIconEl(p.iconKey)}
+      </div>
+      <div>
+        <h4>{p.title}</h4>
+        <p>{p.desc}</p>
+      </div>
+    </div>
+  );
+};
+
+const JobCard = ({ job, delay }) => {
+  const r = useReveal(delay);
+  return (
+    <div ref={r} className="cr-mcard cr-reveal" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+        <h3 style={{ marginBottom: 0 }}>{job.role}</h3>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
+          <span style={{ background: "var(--teal-light)", color: "var(--teal)", fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 50, whiteSpace: "nowrap", border: "1px solid var(--teal)" }}>{job.dept}</span>
+          <div className="cr-job-tags">
+            {job.tag === "hot" && (
+              <span className="cr-job-tag cr-job-tag-hot"><IconFlame />Hot</span>
+            )}
+            {job.tag === "new" && (
+              <span className="cr-job-tag cr-job-tag-new"><IconSpark />New</span>
+            )}
+          </div>
+        </div>
+      </div>
+      <p style={{ fontSize: 12.5, color: "var(--text)" }}>{job.type}</p>
+      <a href="#apply" className="cr-btn cr-btn-teal" style={{ marginTop: 8, fontSize: 13, padding: "9px 20px", alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 6 }}>
+        Apply <IconArrowRight />
+      </a>
+    </div>
+  );
+};
+
+const StepCard = ({ step: s, delay }) => {
+  const r = useReveal(delay);
+  return (
+    <div ref={r} className="cr-step cr-reveal">
+      {!s.right ? (
+        <div className="cr-step-card cr-step-card-left">
+          <div className="cr-step-icon">{s.icon}</div>
+          <div className="cr-step-label">{s.label}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ) : <div className="cr-step-empty-left" />}
+      <div className="cr-step-dot-col">
+        <div className="cr-step-dot" />
+      </div>
+      {s.right ? (
+        <div className="cr-step-card cr-step-card-right">
+          <div className="cr-step-icon">{s.icon}</div>
+          <div className="cr-step-label">{s.label}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ) : <div className="cr-step-empty-right" />}
+    </div>
+  );
+};
+
+/* ─────────────────────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────────────────────── */
 export const Careers = () => {
@@ -2236,16 +2318,9 @@ export const Careers = () => {
               <p>We're committed to fostering a culture of growth, innovation, and genuine human impact across Odisha.</p>
             </div>
             <div className="cr-mission-grid">
-              {MISSION_CARDS.map((c, i) => {
-                const r = useReveal(i * 0.1);
-                return (
-                  <div key={i} ref={r} className="cr-mcard cr-reveal">
-                    <div className="cr-mcard-icon">{c.icon}</div>
-                    <h3>{c.title}</h3>
-                    <p>{c.desc}</p>
-                  </div>
-                );
-              })}
+              {MISSION_CARDS.map((c, i) => (
+                <MissionCard key={i} card={c} delay={i * 0.1} />
+              ))}
             </div>
             <p style={{ textAlign: "center", maxWidth: 720, margin: "36px auto 0", fontSize: 15, color: "var(--text)", lineHeight: 1.75 }}>
               Whether you write code, coordinate care, or craft campaigns, you will sit in reviews with clinicians, visit field sites, and see feedback loops close quickly — because healthcare products only work when doctors, nurses, and patients trust them.
@@ -2301,20 +2376,9 @@ export const Careers = () => {
               <p>We take care of our team so our team can take care of patients. Here's what we offer every employee.</p>
             </div>
             <div className="cr-perks-grid">
-              {PERKS.map((p, i) => {
-                const r = useReveal(i * 0.06);
-                return (
-                  <div key={i} ref={r} className="cr-perk cr-reveal">
-                    <div className="cr-perk-icon" style={{ background: p.bg }}>
-                      {perkIconEl(p.iconKey)}
-                    </div>
-                    <div>
-                      <h4>{p.title}</h4>
-                      <p>{p.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
+              {PERKS.map((p, i) => (
+                <PerkCard key={i} perk={p} delay={i * 0.06} />
+              ))}
             </div>
           </div>
         </section>
@@ -2374,31 +2438,9 @@ export const Careers = () => {
                 { role: "DevOps Engineer", dept: "Engineering", type: "Full-time · Remote", tag: "" },
                 { role: "Telemedicine Specialist", dept: "Clinical", type: "Full-time · Bhubaneswar", tag: "" },
                 { role: "Content Strategist", dept: "Marketing", type: "Part-time · Remote", tag: "" },
-              ].map((job, i) => {
-                const r = useReveal(i * 0.06);
-                return (
-                  <div key={i} ref={r} className="cr-mcard cr-reveal" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
-                      <h3 style={{ marginBottom: 0 }}>{job.role}</h3>
-                      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
-                        <span style={{ background: "var(--teal-light)", color: "var(--teal)", fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 50, whiteSpace: "nowrap", border: "1px solid var(--teal)" }}>{job.dept}</span>
-                        <div className="cr-job-tags">
-                          {job.tag === "hot" && (
-                            <span className="cr-job-tag cr-job-tag-hot"><IconFlame />Hot</span>
-                          )}
-                          {job.tag === "new" && (
-                            <span className="cr-job-tag cr-job-tag-new"><IconSpark />New</span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    <p style={{ fontSize: 12.5, color: "var(--text)" }}>{job.type}</p>
-                    <a href="#apply" className="cr-btn cr-btn-teal" style={{ marginTop: 8, fontSize: 13, padding: "9px 20px", alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 6 }}>
-                      Apply <IconArrowRight />
-                    </a>
-                  </div>
-                );
-              })}
+              ].map((job, i) => (
+                <JobCard key={i} job={job} delay={i * 0.06} />
+              ))}
             </div>
           </div>
         </section>
@@ -2450,32 +2492,9 @@ export const Careers = () => {
             </div>
             <div className="cr-timeline-wrap">
               <div className="cr-timeline-line" />
-              {STEPS.map((s, i) => {
-                const r = useReveal(i * 0.13);
-                return (
-                  <div key={i} ref={r} className="cr-step cr-reveal">
-                    {!s.right ? (
-                      <div className="cr-step-card cr-step-card-left">
-                        <div className="cr-step-icon">{s.icon}</div>
-                        <div className="cr-step-label">{s.label}</div>
-                        <h3>{s.title}</h3>
-                        <p>{s.desc}</p>
-                      </div>
-                    ) : <div className="cr-step-empty-left" />}
-                    <div className="cr-step-dot-col">
-                      <div className="cr-step-dot">{s.n}</div>
-                    </div>
-                    {s.right ? (
-                      <div className="cr-step-card cr-step-card-right">
-                        <div className="cr-step-icon">{s.icon}</div>
-                        <div className="cr-step-label">{s.label}</div>
-                        <h3>{s.title}</h3>
-                        <p>{s.desc}</p>
-                      </div>
-                    ) : <div className="cr-step-empty-right" />}
-                  </div>
-                );
-              })}
+              {STEPS.map((s, i) => (
+                <StepCard key={i} step={s} delay={i * 0.13} />
+              ))}
             </div>
           </div>
         </section>

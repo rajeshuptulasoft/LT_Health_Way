@@ -1271,6 +1271,27 @@ const TestimonialsSection = () => {
 };
 
 /* ═══════════════════════════════════════════
+   FAQ ITEM WRAPPER COMPONENT
+═══════════════════════════════════════════ */
+const FAQItemCard = ({ faq: f, index: i, isOpen, onToggle, delay }) => {
+  const itemRef = useReveal("icu-reveal-up", delay);
+  return (
+    <div ref={itemRef} style={{ borderBottom: "1px solid #dceaf2" }}>
+      <button onClick={onToggle}
+        style={{ width: "100%", background: "none", border: "none", padding: "22px 0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", textAlign: "left" }}>
+        <span style={{ fontWeight: 700, color: isOpen ? S.teal : S.blue, fontSize: 16, fontFamily: "'DM Sans',sans-serif", transition: "color 0.2s" }}>{f.q}</span>
+        <div style={{ width: 32, height: 32, borderRadius: "50%", background: isOpen ? `linear-gradient(135deg,${S.teal},${S.tealDark})` : S.tealLight, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginLeft: 16, transition: "background 0.3s, transform 0.3s", transform: isOpen ? "rotate(45deg)" : "rotate(0)" }}>
+          <i className="fa-solid fa-plus" style={{ color: isOpen ? "#fff" : S.teal, fontSize: 13 }}></i>
+        </div>
+      </button>
+      <div style={{ maxHeight: isOpen ? 220 : 0, overflow: "hidden", transition: "max-height 0.45s cubic-bezier(0.4,0,0.2,1)", paddingBottom: isOpen ? 22 : 0 }}>
+        <p style={{ color: S.gray, lineHeight: 1.85, fontSize: 14, borderLeft: `3px solid ${S.teal}`, paddingLeft: 16, margin: 0 }}>{f.a}</p>
+      </div>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════
    SECTION 6 — FAQ
 ═══════════════════════════════════════════ */
 const FAQSection = () => {
@@ -1298,24 +1319,9 @@ const FAQSection = () => {
           </p>
         </div>
         <div style={{ maxWidth: 740, margin: "0 auto" }}>
-          {faqs.map((f, i) => {
-            const isOpen = openIdx === i;
-            const itemRef = useReveal("icu-reveal-up", i * 80);
-            return (
-              <div key={i} ref={itemRef} style={{ borderBottom: "1px solid #dceaf2" }}>
-                <button onClick={() => setOpenIdx(isOpen ? null : i)}
-                  style={{ width: "100%", background: "none", border: "none", padding: "22px 0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", textAlign: "left" }}>
-                  <span style={{ fontWeight: 700, color: isOpen ? S.teal : S.blue, fontSize: 16, fontFamily: "'DM Sans',sans-serif", transition: "color 0.2s" }}>{f.q}</span>
-                  <div style={{ width: 32, height: 32, borderRadius: "50%", background: isOpen ? `linear-gradient(135deg,${S.teal},${S.tealDark})` : S.tealLight, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginLeft: 16, transition: "background 0.3s, transform 0.3s", transform: isOpen ? "rotate(45deg)" : "rotate(0)" }}>
-                    <i className="fa-solid fa-plus" style={{ color: isOpen ? "#fff" : S.teal, fontSize: 13 }}></i>
-                  </div>
-                </button>
-                <div style={{ maxHeight: isOpen ? 220 : 0, overflow: "hidden", transition: "max-height 0.45s cubic-bezier(0.4,0,0.2,1)", paddingBottom: isOpen ? 22 : 0 }}>
-                  <p style={{ color: S.gray, lineHeight: 1.85, fontSize: 14, borderLeft: `3px solid ${S.teal}`, paddingLeft: 16, margin: 0 }}>{f.a}</p>
-                </div>
-              </div>
-            );
-          })}
+          {faqs.map((f, i) => (
+            <FAQItemCard key={i} faq={f} index={i} isOpen={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? null : i)} delay={i * 80} />
+          ))}
         </div>
       </div>
     </section>

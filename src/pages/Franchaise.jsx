@@ -2250,47 +2250,50 @@ function InvestmentTiers() {
           </div>
         </SplitImageText>
         <div className="fr-invest-grid">
-          {INVESTMENT_TIERS.map((tier, i) => {
-            const ref = useRef(null);
-            const vis = useInView(ref);
-            return (
-              <div
-                key={i}
-                ref={ref}
-                className={`fr-invest-card${vis ? " fr-visible" : ""}${tier.featured ? " featured" : ""}`}
-                style={{ transitionDelay: `${i * 0.12}s`, background: tier.grad, border: `1.5px solid ${tier.borderColor}`, boxShadow: tier.featured ? "0 24px 64px rgba(0,184,169,0.28)" : "var(--shadow-card)" }}
-              >
-                {tier.badge && <div className="fr-invest-badge">{tier.badge}</div>}
-                <h3 style={{ color: tier.textColor }}>{tier.name}</h3>
-                <p style={{ color: tier.textColor === "#fff" ? "rgba(255,255,255,0.65)" : "var(--fr-light)", fontSize: 13, marginBottom: 0 }}>Investment Range</p>
-                <div className="fr-invest-price" style={{ color: tier.textColor }}>{tier.range}</div>
-                <ul className="fr-invest-features">
-                  {tier.features.map((f, j) => (
-                    <li key={j} style={{ color: tier.textColor === "#fff" ? (f.ok ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)") : (f.ok ? "var(--fr-text)" : "#c0c7d0"), textDecoration: f.ok ? "none" : "line-through" }}>
-                      {f.ok ? (
-                        <LineIconCheck
-                          size={14}
-                          stroke={tier.textColor === "#fff" ? "#7ef7ee" : "var(--fr-teal)"}
-                        />
-                      ) : (
-                        <LineIconX
-                          size={14}
-                          stroke={tier.textColor === "#fff" ? "rgba(255,255,255,0.35)" : "#d1d9e0"}
-                        />
-                      )}
-                      {f.text}
-                    </li>
-                  ))}
-                </ul>
-                <a href="#fr-form" className="fr-btn" style={{ background: tier.featured ? "rgba(255,255,255,0.15)" : "var(--grad-teal)", color: "#fff", border: tier.featured ? "1.5px solid rgba(255,255,255,0.3)" : "none", width: "100%", justifyContent: "center" }}>
-                  Apply for This Plan <LineIconArrowRight size={16} stroke="#fff" />
-                </a>
-              </div>
-            );
-          })}
+          {INVESTMENT_TIERS.map((tier, i) => (
+            <InvestmentTierCard key={i} tier={tier} delay={i * 0.12} />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function InvestmentTierCard({ tier, delay }) {
+  const ref = useRef(null);
+  const vis = useInView(ref);
+  return (
+    <div
+      ref={ref}
+      className={`fr-invest-card${vis ? " fr-visible" : ""}${tier.featured ? " featured" : ""}`}
+      style={{ transitionDelay: `${delay}s`, background: tier.grad, border: `1.5px solid ${tier.borderColor}`, boxShadow: tier.featured ? "0 24px 64px rgba(0,184,169,0.28)" : "var(--shadow-card)" }}
+    >
+      {tier.badge && <div className="fr-invest-badge">{tier.badge}</div>}
+      <h3 style={{ color: tier.textColor }}>{tier.name}</h3>
+      <p style={{ color: tier.textColor === "#fff" ? "rgba(255,255,255,0.65)" : "var(--fr-light)", fontSize: 13, marginBottom: 0 }}>Investment Range</p>
+      <div className="fr-invest-price" style={{ color: tier.textColor }}>{tier.range}</div>
+      <ul className="fr-invest-features">
+        {tier.features.map((f, j) => (
+          <li key={j} style={{ color: tier.textColor === "#fff" ? (f.ok ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.35)") : (f.ok ? "var(--fr-text)" : "#c0c7d0"), textDecoration: f.ok ? "none" : "line-through" }}>
+            {f.ok ? (
+              <LineIconCheck
+                size={14}
+                stroke={tier.textColor === "#fff" ? "#7ef7ee" : "var(--fr-teal)"}
+              />
+            ) : (
+              <LineIconX
+                size={14}
+                stroke={tier.textColor === "#fff" ? "rgba(255,255,255,0.35)" : "#d1d9e0"}
+              />
+            )}
+            {f.text}
+          </li>
+        ))}
+      </ul>
+      <a href="#fr-form" className="fr-btn" style={{ background: tier.featured ? "rgba(255,255,255,0.15)" : "var(--grad-teal)", color: "#fff", border: tier.featured ? "1.5px solid rgba(255,255,255,0.3)" : "none", width: "100%", justifyContent: "center" }}>
+        Apply for This Plan <LineIconArrowRight size={16} stroke="#fff" />
+      </a>
+    </div>
   );
 }
 
